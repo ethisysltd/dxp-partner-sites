@@ -1,0 +1,13 @@
+{
+  "name": "dxp-partner-sites",
+  "version": "1.0.0",
+  "description": "Ethisys DXP/CMS partner sites — kentico.partners, kontent.partners, umbraco.partners, uniform.agency",
+  "type": "module",
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\"",
+    "build": "npm run clean && node scripts/generate.mjs"
+  },
+  "author": "Ethisys Ltd",
+  "license": "UNLICENSED",
+  "private": true
+}

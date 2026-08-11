@@ -1,0 +1,56 @@
+name: Deploy DXP partner sites
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build
+        run: npm run build
+        env:
+          BUILD_DATE: ${{ github.event.repository.updated_at }}
+
+      - name: Deploy Kentico
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_TOKEN_KENTICO }}
+          action: upload
+          app_location: dist/kentico
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Deploy Kontent
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_TOKEN_KONTENT }}
+          action: upload
+          app_location: dist/kontent
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Deploy Umbraco
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_TOKEN_UMBRACO }}
+          action: upload
+          app_location: dist/umbraco
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Deploy Uniform
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_SWA_TOKEN_UNIFORM }}
+          action: upload
+          app_location: dist/uniform
+          skip_app_build: true
+          skip_api_build: true
